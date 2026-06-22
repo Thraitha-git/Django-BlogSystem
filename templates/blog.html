@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<!-- Page content-->
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <article>
+                <header class="mb-4">
+                    <h1 class="fw-bolder mb-1">{{ blog.title }}</h1>
+                    <div class="text-muted fst-italic mb-2">Posted on {{ blog.created_at }} by {{ blog.author }}</div>
+                    <a class="badge bg-warning text-decoration-none text-light" href="#!">{{ blog.category }}</a>
+                </header>
+                <figure class="mb-4"><img class="img-fluid rounded" src="{{ blog.image.url }}" alt="..." /></figure>
+                
+                <section class="mb-5">
+                    <p class="fs-5 mb-4">{{ blog.description }}</p>
+                    <p class="fs-5 mb-4">{{ blog.blog_body }}</p>
+
+                    
+                </section>
+            </article>
+        </div>
+        <!-- Side widgets-->
+        <div class="col-lg-4">
+            
+            <!-- Categories widget-->
+            <div class="card mb-4 p-3">
+                <h4 class="font-italic">Categories</h4>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <ul class="list-unstyled mb-0">
+                                {% for cat in categories %}
+                                <li><a href="{% url 'category_posts' cat.id %}">{{ cat.category_name }}</a></li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Side widget-->
+            <div class="card mb-4 p-3">
+                <h4 class="font-italic">Follow Us</h4>
+                <ol class="list-unstyled">
+                    <li><a href="#">GitHub</a></li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

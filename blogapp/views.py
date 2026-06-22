@@ -10,3 +10,10 @@ def category_posts(request, id):
         'category':category,
     }
     return render(request, 'category_posts.html', context)
+
+def blogs(request, slug):
+    blog = get_object_or_404(Blog, slug=slug, status='Published')
+    context = {
+        'blog':blog,
+    }
+    return render(request, 'blog.html',context)
